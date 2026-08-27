@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TECHFEST 2026 — 3D Future City Portal</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800;900&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="bg-grid"></div>
+    <div class="glow-orb orb-1"></div>
+    <div class="glow-orb orb-2"></div>
+
+    <header class="navbar">
+        <div class="logo">TECHFEST<span>2026</span></div>
+        <div class="nav-status"><span class="pulse"></span> 3D PERSPECTIVE ENGINE ACTIVE</div>
+    </header>
+
+    <main class="viewport-3d" id="viewport">
+        <!-- Main 3D Perspective Scene -->
+        <div class="scene-3d" id="scene">
+            
+            <section class="hero-3d">
+                <div class="hero-layer layer-back" data-speed="0.02">
+                    <span class="bg-watermark">CITY OF TECH</span>
+                </div>
+                
+                <div class="hero-layer layer-mid" data-speed="0.05">
+                    <div class="city-badge">SECTOR 07 // FUTURE CITY PORTAL</div>
+                    <h1 class="main-title">ENTER THE<br><span class="highlight">3D NEURAL CITY</span></h1>
+                    <p class="subtitle">Move your cursor to warp perspective. Hover over district nodes to initialize dynamic spatial rotation.</p>
+                </div>
+
+                <div class="hero-layer layer-front" data-speed="0.08">
+                    <button class="btn-3d" onclick="alert('Initializing City Portal Sequence...')">
+                        <span class="btn-content">LAUNCH 3D CITY MAP</span>
+                        <span class="btn-glare"></span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- Interactive 3D Card Grid -->
+            <section class="districts-container">
+                <h2 class="section-heading">EXPLORE INNOVATION DISTRICTS</h2>
+                
+                <div class="grid-3d">
+                    <!-- Card 1: Robotics -->
+                    <div class="card-3d-wrapper">
+                        <div class="card-3d">
+                            <div class="card-glow"></div>
+                            <div class="card-layer bg-layer"></div>
+                            <div class="card-layer icon-layer">🤖</div>
+                            <div class="card-layer content-layer">
+                                <span class="tag">ZONE 01</span>
+                                <h3>Robotics & Bionics Arena</h3>
+                                <p>Autonomous humanoids, kinetic exoskeletons, and micro-swarm intelligence showcases.</p>
+                            </div>
+                            <div class="card-layer depth-badge">DEPTH +50px</div>
+                        </div>
+                    </div>
+
+                    <!-- Card 2: Artificial Intelligence -->
+                    <div class="card-3d-wrapper">
+                        <div class="card-3d">
+                            <div class="card-glow"></div>
+                            <div class="card-layer bg-layer"></div>
+                            <div class="card-layer icon-layer">🧠</div>
+                            <div class="card-layer content-layer">
+                                <span class="tag">ZONE 02</span>
+                                <h3>AI & Quantum Core</h3>
+                                <p>Generative spatial intelligence, deep neural compute engines, and quantum algorithms.</p>
+                            </div>
+                            <div class="card-layer depth-badge">DEPTH +50px</div>
+                        </div>
+                    </div>
+
+                    <!-- Card 3: Space Tech -->
+                    <div class="card-3d-wrapper">
+                        <div class="card-3d">
+                            <div class="card-glow"></div>
+                            <div class="card-layer bg-layer"></div>
+                            <div class="card-layer icon-layer">🚀</div>
+                            <div class="card-layer content-layer">
+                                <span class="tag">ZONE 03</span>
+                                <h3>Orbital Space Station</h3>
+                                <p>Deep space propulsion, satellite constellation arrays, and lunar habitat simulations.</p>
+                            </div>
+                            <div class="card-layer depth-badge">DEPTH +50px</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer>
+        <p>TECHFEST 2026 3D ENGINE // HARDWARE ACCELERATED CSS3 PERSPECTIVE</p>
+    </footer>
+
+    <script>
+        // 3D Mouse Parallax Tracking for Scene
+        const viewport = document.getElementById('viewport');
+        const scene = document.getElementById('scene');
+        const layers = document.querySelectorAll('.hero-layer');
+
+        document.addEventListener('mousemove', (e) => {
+            const x = (window.innerWidth / 2 - e.clientX) / 25;
+            const y = (window.innerHeight / 2 - e.clientY) / 25;
+
+            // Tilt whole scene slightly
+            scene.style.transform = `rotateY(${-x}deg) rotateX(${y}deg)`;
+
+            // Parallax movement for layered hero text
+            layers.forEach(layer => {
+                const speed = layer.getAttribute('data-speed');
+                const moveX = (window.innerWidth / 2 - e.clientX) * speed;
+                const moveY = (window.innerHeight / 2 - e.clientY) * speed;
+                layer.style.transform = `translate3d(${moveX}px, ${moveY}px, 0px)`;
+            });
+        });
+
+        // 3D Card Interactive Mouse Rotation & Depth Lift
+        const cards = document.querySelectorAll('.card-3d-wrapper');
+
+        cards.forEach(wrapper => {
+            const card = wrapper.querySelector('.card-3d');
+
+            wrapper.addEventListener('mousemove', (e) => {
+                const rect = wrapper.getBoundingClientRect();
+                const cardX = e.clientX - rect.left - rect.width / 2;
+                const cardY = e.clientY - rect.top - rect.height / 2;
+
+                // Rotates based on mouse position over card
+                const rotX = (-cardY / rect.height) * 30; // Max 30 deg
+                const rotY = (cardX / rect.width) * 30;
+
+                card.style.transform = `rotateX(${rotX}deg) rotateY(${rotY}deg) translateZ(40px)`;
+            });
+
+            wrapper.addEventListener('mouseleave', () => {
+                card.style.transform = `rotateX(0deg) rotateY(0deg) translateZ(0px)`;
+            });
+        });
+    </script>
+</body>
+</html>
